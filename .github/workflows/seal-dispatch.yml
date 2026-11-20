@@ -33,7 +33,7 @@ jobs:
     runs-on: ${{ github.repository == 'boltz-bio/boltz-api-cli-staging' && 'namespace-profile-ci-1x2' || 'ubuntu-latest' }}
     if: github.repository == 'boltz-bio/boltz-api-cli-staging'
     env:
-      CONFIG_REPO: boltz-bio/boltz-platform
+      CONFIG_REPO: boltz-bio/depot
     steps:
       - name: Mint config dispatch token
         id: config-token
@@ -43,7 +43,7 @@ jobs:
           private-key: ${{ secrets.PROMOTE_APP_PRIVATE_KEY }}
           owner: boltz-bio
           repositories: |
-            boltz-platform
+            depot
           permission-contents: write
 
       - name: Loop-guard and send reseal dispatch
