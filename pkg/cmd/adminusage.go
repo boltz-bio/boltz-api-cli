@@ -59,6 +59,11 @@ var adminUsageList = cli.Command{
 			QueryPath: "page",
 		},
 		&requestflag.Flag[any]{
+			Name:      "units",
+			Usage:     "Filter usage to one or more units. When omitted, returns all units.",
+			QueryPath: "units[]",
+		},
+		&requestflag.Flag[any]{
 			Name:      "workspace-ids",
 			Usage:     "Filter to specific workspace IDs",
 			QueryPath: "workspace_ids[]",
