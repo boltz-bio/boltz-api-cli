@@ -48,6 +48,28 @@ func TestProteinDesignListCuratedSpecificationsSendsType(t *testing.T) {
 	}))
 }
 
+func TestProteinDesignListCuratedSpecificationsSendsVHHType(t *testing.T) {
+	setAuthCommandUserDirs(t)
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, "/compute/v1/protein/design/curated-specifications", r.URL.Path)
+		require.Equal(t, "vhh", r.URL.Query().Get("type"))
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"data":[]}`))
+	}))
+	defer server.Close()
+
+	root := newProteinDesignCuratedTestRoot(io.Discard)
+	require.NoError(t, root.Run(context.Background(), []string{
+		"boltz-api",
+		"--base-url", server.URL,
+		"--api-key", "test-api-key",
+		"--format", "json",
+		"protein:design", "list-curated-specifications",
+		"--type", "vhh",
+	}))
+}
+
 func TestProteinDesignListCuratedSpecificationsRejectsUnknownType(t *testing.T) {
 	root := newProteinDesignCuratedTestRoot(io.Discard)
 	err := root.Run(context.Background(), []string{
@@ -56,7 +78,7 @@ func TestProteinDesignListCuratedSpecificationsRejectsUnknownType(t *testing.T) 
 		"--type", "unknown",
 	})
 
-	require.ErrorContains(t, err, "type must be one of: nanobody, antibody")
+	require.ErrorContains(t, err, "type must be one of: vhh, antibody, nanobody")
 }
 
 func newProteinDesignCuratedTestRoot(writer io.Writer) *cli.Command {

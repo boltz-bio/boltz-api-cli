@@ -91,7 +91,7 @@ var proteinDesignEstimateCost = requestflag.WithInnerFlags(cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "binder-specification",
-			Usage:    "Binder specification for protein design. Use no_template for sequence-defined binders, structure_template for uploaded binder structures, boltz_curated for Boltz-managed nanobody and antibody defaults, or uniformly_sampled_specifications to sample uniformly across multiple binder specifications.",
+			Usage:    "Binder specification for protein design. Use no_template for sequence-defined binders, structure_template for uploaded binder structures, boltz_curated for Boltz-managed VHH and antibody defaults, or uniformly_sampled_specifications to sample uniformly across multiple binder specifications.",
 			BodyPath: "binder_specification",
 		},
 		&requestflag.Flag[int64]{
@@ -228,7 +228,7 @@ var proteinDesignStart = requestflag.WithInnerFlags(cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "binder-specification",
-			Usage:    "Binder specification for protein design. Use no_template for sequence-defined binders, structure_template for uploaded binder structures, boltz_curated for Boltz-managed nanobody and antibody defaults, or uniformly_sampled_specifications to sample uniformly across multiple binder specifications.",
+			Usage:    "Binder specification for protein design. Use no_template for sequence-defined binders, structure_template for uploaded binder structures, boltz_curated for Boltz-managed VHH and antibody defaults, or uniformly_sampled_specifications to sample uniformly across multiple binder specifications.",
 			BodyPath: "binder_specification",
 		},
 		&requestflag.Flag[int64]{

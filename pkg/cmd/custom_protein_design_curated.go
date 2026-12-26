@@ -27,16 +27,16 @@ func addProteinDesignCuratedSpecificationsCommand(app *cli.Command) {
 func newProteinDesignListCuratedSpecificationsCommand() *cli.Command {
 	return &cli.Command{
 		Name:    "list-curated-specifications",
-		Usage:   "List binder-side protein design specifications from Boltz-managed curated nanobody or antibody libraries",
+		Usage:   "List binder-side protein design specifications from Boltz-managed curated VHH or antibody libraries",
 		Suggest: true,
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:     "type",
-				Usage:    "Curated binder library to retrieve (one of: nanobody, antibody)",
+				Usage:    "Curated binder library to retrieve (one of: vhh, antibody, nanobody; nanobody is a deprecated alias for vhh)",
 				Required: true,
 				Validator: func(value string) error {
-					if value != "nanobody" && value != "antibody" {
-						return fmt.Errorf("type must be one of: nanobody, antibody")
+					if value != "vhh" && value != "antibody" && value != "nanobody" {
+						return fmt.Errorf("type must be one of: vhh, antibody, nanobody")
 					}
 					return nil
 				},
