@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.45.0](https://github.com/boltz-bio/boltz-api-cli/compare/v0.44.0...v0.45.0) (2026-12-27)
+
+
+### Features
+
+* **sdk:** regenerate from reviewed API contract ([cf177cb](https://github.com/boltz-bio/boltz-api-cli/commit/cf177cb9c400b94e4341a20d2316b2c4a15d5371))
+* **sdk:** regenerate from reviewed API contract ([21fd2ee](https://github.com/boltz-bio/boltz-api-cli/commit/21fd2ee813ab4f9bb2bcfb40f9f9ca57732f5697))
+* **sdk:** regenerate from reviewed API contract ([02ec7c9](https://github.com/boltz-bio/boltz-api-cli/commit/02ec7c9fa89549682a88f8c1309fdaaa92121bdd))
+* **sdk:** regenerate from reviewed API contract ([fe0adf6](https://github.com/boltz-bio/boltz-api-cli/commit/fe0adf61f7d36499f6dac1341acae81d73160b22))
+
+
+### Chores
+
+* **sdk:** promote generated SDK ([db3f1b3](https://github.com/boltz-bio/boltz-api-cli/commit/db3f1b3a8aaf6124d3383540a3efcb58f7431182))
+
 ## [0.44.0](https://github.com/boltz-bio/boltz-api-cli/compare/v0.43.0...v0.44.0) (2026-11-10)
 
 
