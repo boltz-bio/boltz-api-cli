@@ -23,6 +23,7 @@ func TestAdminUsageList(t *testing.T) {
 			"--group-by", "workspace_id",
 			"--limit", "1",
 			"--page", "page",
+			"--units", "prediction_units",
 			"--workspace-ids", "string",
 		)
 	})

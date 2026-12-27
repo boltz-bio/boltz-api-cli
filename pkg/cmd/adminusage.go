@@ -21,13 +21,13 @@ var adminUsageList = cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:      "ending-at",
-			Usage:     "End of the time range as an ISO 8601 date-time with timezone, for example 2026-04-08T18:56:46Z",
+			Usage:     "End of the time range on a UTC hour boundary as an ISO 8601 date-time with timezone.",
 			Required:  true,
 			QueryPath: "ending_at",
 		},
 		&requestflag.Flag[any]{
 			Name:      "starting-at",
-			Usage:     "Start of the time range as an ISO 8601 date-time with timezone, for example 2026-04-08T18:56:46Z",
+			Usage:     "Start of the time range on a UTC hour boundary as an ISO 8601 date-time with timezone.",
 			Required:  true,
 			QueryPath: "starting_at",
 		},
@@ -57,6 +57,11 @@ var adminUsageList = cli.Command{
 			Name:      "page",
 			Usage:     "Cursor for pagination",
 			QueryPath: "page",
+		},
+		&requestflag.Flag[any]{
+			Name:      "units",
+			Usage:     "Filter usage to one or more units. When omitted, returns all units.",
+			QueryPath: "units[]",
 		},
 		&requestflag.Flag[any]{
 			Name:      "workspace-ids",

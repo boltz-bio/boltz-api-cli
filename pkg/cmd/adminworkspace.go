@@ -79,7 +79,7 @@ var adminWorkspacesRetrieve = cli.Command{
 
 var adminWorkspacesUpdate = requestflag.WithInnerFlags(cli.Command{
 	Name:    "update",
-	Usage:   "Update a workspace",
+	Usage:   "Requires a live-mode admin API key.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -151,7 +151,7 @@ var adminWorkspacesList = cli.Command{
 
 var adminWorkspacesArchive = cli.Command{
 	Name:    "archive",
-	Usage:   "Archives a workspace and deactivates all its API keys. This action is\nirreversible.",
+	Usage:   "Archives a workspace and deactivates all its API keys. This action is\nirreversible. Requires a live-mode admin API key.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -181,7 +181,7 @@ var adminWorkspacesRetrieveSpendingLimit = cli.Command{
 
 var adminWorkspacesSetSpendingLimit = requestflag.WithInnerFlags(cli.Command{
 	Name:    "set-spending-limit",
-	Usage:   "Create or replace the absolute lifetime spending ceiling for a workspace.\nTracking starts when the limit is first configured. The new limit cannot be\nlower than accrued usage plus spend reserved by active work. Requires an admin\nAPI key.",
+	Usage:   "Create or replace the absolute lifetime spending ceiling for a workspace.\nTracking starts when the limit is first configured. The new limit cannot be\nlower than accrued usage plus spend reserved by active work. Requires a\nlive-mode admin API key.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
