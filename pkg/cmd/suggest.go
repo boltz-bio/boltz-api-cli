@@ -113,6 +113,10 @@ func suggestCommand(commands []*cli.Command, provided string) string {
 		}
 	}
 
+	if len(lineage) == 0 {
+		return ""
+	}
+
 	var parts []string
 	for _, command := range lineage {
 		parts = append(parts, command.Name)
